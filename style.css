@@ -1,0 +1,131 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #000;
+    font-family: 'Montserrat', sans-serif;
+}
+
+#canvas-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* El truco premium: Un gradiente oscuro SOLO en la parte inferior.
+   Esto permite leer el texto perfectamente no importa qué parte de la luna iluminada 
+   pase por detrás, sin perder la transparencia total arriba para la luna. */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end; /* Bajamos el texto al fondo */
+    pointer-events: none;
+    padding-bottom: 12vh; /* Margen estético para que no toque el borde */
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0) 40%);
+}
+
+.content-wrapper {
+    text-align: center;
+    animation: floatUp 3s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+h1.title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 300;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.95);
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 1);
+    margin-bottom: 0.8rem;
+    /* Al añadir letter-spacing, la última letra empuja a la derecha;
+       el margin-left equilibra y centra matemáticamente la palabra */
+    margin-left: 8px; 
+}
+
+.hearts {
+    font-size: 1.1rem;
+    margin: 1.5rem 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.9));
+}
+
+.heart {
+    display: inline-block;
+    animation: gentlePulse 2.5s infinite ease-in-out;
+    opacity: 0.8;
+}
+
+.heart:nth-child(2) {
+    font-size: 1.4rem;
+    animation-delay: 0.3s;
+    opacity: 1;
+}
+
+.subtitle {
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.7);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    line-height: 1.8;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 1);
+}
+
+@keyframes floatUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes gentlePulse {
+    0%, 100% { transform: scale(1); filter: brightness(1); }
+    50% { transform: scale(1.15); filter: brightness(1.2) drop-shadow(0 0 10px rgba(255, 200, 200, 0.4)); }
+}
+
+/* Optimizaciones precisas para móvil */
+@media (max-width: 480px) {
+    .overlay {
+        /* Se sube un poco para evitar "Pestañas" flotantes en navegadores de iOS (Safari) */
+        padding-bottom: 16vh;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0) 45%);
+    }
+    h1.title { 
+        font-size: 1.8rem; 
+        letter-spacing: 6px; 
+        margin-left: 6px; 
+    }
+    .subtitle { 
+        font-size: 0.7rem; 
+        letter-spacing: 3px; 
+        padding: 0 20px; /* Evita que choque con los bordes si una pantalla es muy fina */
+    }
+    .hearts { 
+        font-size: 1rem; 
+        gap: 12px; 
+    }
+    .heart:nth-child(2) { 
+        font-size: 1.3rem; 
+    }
+}
